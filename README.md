@@ -36,26 +36,47 @@ project/
 ### 1. 环境准备
 
 ```bash
-# 安装依赖
+# 方式一（推荐）：使用独立虚拟环境
+# 可避免 anaconda 环境导入 torch 导致的 1 分钟慢启动
+python -m venv .venv
+# Windows (PowerShell)
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 方式二：直接安装到当前 Python 环境
 pip install -r requirements.txt
 ```
 
 ### 2. 配置环境变量
 
-编辑 `.env` 文件：
+复制 `.env.example` 为 `.env`，然后填入你自己的 Key：
+
+```bash
+# Windows (PowerShell)
+Copy-Item .env.example .env
+# macOS / Linux
+cp .env.example .env
+```
+
+`.env` 配置项（完整模板见 `.env.example`）：
 
 ```env
 # 阿里通义千问 API Key（必填）
-# 获取地址：https://dashscope.aliyun.com/
-DASHSCOPE_API_KEY=your_api_key_here
+# 获取地址：https://bailian.console.aliyun.com/ → API-KEY 管理
+DASHSCOPE_API_KEY=your_dashscope_key_here
 
-# 模型名称（可选）
-MODEL=qwen-plus
+# 模型名称（可选，默认 qwen-turbo）
+MODEL=qwen-turbo
 
-# OpenWeather API Key（天气服务需要）
-# 获取地址：https://openweathermap.org/api
-OPENWEATHER_API_KEY=your_openweather_key
+# 高德地图 API Key（天气服务需要，国内可用，免费）
+# 获取地址：https://lbs.amap.com/ → 注册 → 应用管理 → 创建应用 → 获取 Key
+AMAP_API_KEY=your_amap_key_here
 ```
+
+> ⚠️ **安全提示**：`.env` 已通过 `.gitignore` 排除，不会上传到 GitHub。
+> 请勿将真实 API Key 硬编码到任何代码文件中。
 
 ### 3. 运行方式
 
@@ -79,13 +100,16 @@ python client.py
 python api_server.py
 
 # 调用 API
-curl -X POST http://localhost:8000/chat \
+curl -X POST http://localhost:8000/api/chat \
   -H "Content-Type: application/json" \
   -d '{"message": "北京今天天气怎么样？"}'
 
 # 查看 API 文档
 # http://localhost:8000/docs
 ```
+
+> 前端页面已内置（Tailwind / Font Awesome / Markdown 均本地化，无需外网 CDN）。
+> 启动后浏览器访问 <http://localhost:8000> 即可使用网页版聊天界面。
 
 **方式三：单次调用测试**
 
