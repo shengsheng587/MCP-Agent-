@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  mcp-agent:
+    build: .
+    container_name: mcp-agent
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+      - ./mcp_agent.db:/app/mcp_agent.db
+    env_file:
+      - .env
+    restart: unless-stopped
